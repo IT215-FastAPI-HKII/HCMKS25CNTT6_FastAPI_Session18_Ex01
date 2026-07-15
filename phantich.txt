@@ -1,0 +1,13 @@
+1. Nguyên nhân lỗi trong code gốc
+Phòng ban không tồn tại: Code gốc không kiểm tra department is None trước khi dùng department.status, dẫn đến lỗi 500 Internal Server Error
+Phòng ban đã đủ nhân viên: Điều kiện kiểm tra là current_count > department.max_employees -> sai, vì phải chặn ngay khi current_count >= max_employees
+Mã nhân viên trùng: Code gốc chỉ kiểm tra trùng trong cùng phòng ban (Employee.department_id == data.department_id), chưa kiểm tra toàn hệ thống
+Status code trả về: Code gốc chưa set status_code=201 khi tạo thành công
+
+2. Cách sửa
+Thêm kiểm tra if department is None -> trả về 404 Not Found
+Sửa điều kiện số lượng nhân viên thành >=
+Sửa kiểm tra trùng employee_code thành toàn hệ thống (không phụ thuộc department_id)
+Thêm status_code=201 vào decorator của API
+
+3. Code đã sửa ở file main.py
